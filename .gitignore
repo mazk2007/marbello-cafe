@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+local.sql
+remote.sql
+photos.txt
+shot.sh
+test.sh
+seed.py
+seed.json

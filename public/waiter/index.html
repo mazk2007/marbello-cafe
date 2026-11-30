@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>طلبات ماربيلو</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b2027;--card:#262e38;--line:#36404c;--ink:#f3f6f9;--mute:#9fb0c0;--wave:#5bb4e5;--deep:#141920;--new:#f5a524;--prep:#5bb4e5;--ready:#3ecf8e;--cancel:#e5484d}
+[hidden]{display:none!important}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Tajawal,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus{outline:2px solid var(--wave);outline-offset:2px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 80% at 50% 0%,#2c3642,var(--deep) 70%)}
+.lbox{width:min(380px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 22px;text-align:center}
+.lbox img{width:96px;height:96px;border-radius:50%}
+.lbox h1{font:700 26px "Reem Kufi",sans-serif;margin:10px 0 18px}
+.lbox label{display:block;text-align:start;font-weight:700;font-size:14px;margin-bottom:12px}
+.lbox input{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px;margin-top:5px;font-size:16px}
+.btn{height:48px;border-radius:12px;border:0;background:var(--wave);color:#0d1a24;font-weight:700;padding:0 18px;cursor:pointer}
+.lbox .btn{width:100%;margin-top:6px}
+.err{color:var(--cancel);min-height:22px;font-size:14px;margin-top:8px}
+header{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid var(--line);padding:10px max(3vw,12px)}
+.hi{display:flex;align-items:center;gap:10px;max-width:1400px;margin:auto}
+.hi img{width:42px;height:42px;border-radius:50%}
+.hi h1{font:700 20px "Reem Kufi",sans-serif;margin:0;flex:1}
+.ghost{height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;padding:0 12px;cursor:pointer;white-space:nowrap}
+.ghost.on{border-color:var(--ready);color:var(--ready)}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ready);margin-inline-end:6px;animation:pulse 1.6s infinite}
+.live.off{background:var(--cancel);animation:none}
+@keyframes pulse{50%{opacity:.3}}
+.tabs{display:flex;gap:8px;overflow-x:auto;max-width:1400px;margin:10px auto 0;scrollbar-width:none}
+.tabs button{flex:none;height:40px;border-radius:99px;border:1px solid var(--line);background:transparent;padding:0 14px;cursor:pointer;color:var(--mute);font-weight:700}
+.tabs button.on{background:var(--wave);border-color:var(--wave);color:#0d1a24}
+.tabs b{display:inline-block;min-width:22px;padding:0 6px;border-radius:99px;background:#0003;margin-inline-start:6px;font-size:13px}
+main{max-width:1400px;margin:auto;padding:16px max(3vw,12px) 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.o{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:14px 16px;animation:in .4s both}
+.o.fresh{box-shadow:0 0 0 2px var(--new);animation:in .4s both,glow 1.2s 3}
+@keyframes in{from{transform:translateY(14px);opacity:0}}
+@keyframes glow{50%{box-shadow:0 0 0 6px #f5a52455}}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.oh .n{font:700 24px "Reem Kufi",sans-serif}
+.oh time{color:var(--mute);font-size:13px;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{font-size:13px;font-weight:700;border-radius:8px;padding:3px 10px;background:#ffffff12;white-space:nowrap}
+.tag.st{background:var(--c);color:#111}
+.who{margin:6px 0;font-size:15px}.who a{color:var(--wave);text-decoration:none;direction:ltr;unicode-bidi:embed}
+.who div{margin:2px 0}
+ul{list-style:none;margin:10px 0;padding:10px 0;border-block:1px solid var(--line)}
+li{display:flex;gap:8px;padding:3px 0}
+li .q{font-weight:700;color:var(--wave);min-width:34px}
+li span:nth-child(2){flex:1}
+li .c{color:var(--mute);font-size:13px}
+li .s{white-space:nowrap}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.notes{background:#f5a5241a;border:1px dashed #f5a52466;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:15px}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts .btn{flex:1}
+.acts .ghost{height:48px}
+.acts .ghost.warn{color:var(--cancel);border-color:var(--cancel)}
+.empty{text-align:center;color:var(--mute);padding:60px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.btn.wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;width:100%;background:#25d366;color:#06301a;text-decoration:none;font-weight:700;border-radius:12px;padding:10px 14px}</style>
+</head>
+<body>
+<section class="login" id="login" hidden>
+  <form class="lbox" id="lform">
+    <img src="/logo.png" alt="Marbello">
+    <h1>دخول الويتر</h1>
+    <label>اسم المستخدم<input id="u" autocomplete="username" required></label>
+    <label>الباسورد<input id="p" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">دخول</button>
+    <div class="err" id="lerr"></div>
+  </form>
+</section>
+
+<section id="app" hidden>
+  <header>
+    <div class="hi"><img src="/logo.png" alt=""><h1>طلبات ماربيلو</h1>
+      <span id="liveTxt"><span class="live" id="live"></span></span>
+      <button class="ghost" id="snd">🔔 الصوت</button>
+      <button class="ghost" id="out">خروج</button></div>
+    <nav class="tabs" id="tabs"></nav>
+  </header>
+  <main><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>مفيش طلبات هنا</p></main>
+</section>
+
+<script>
+{
+const API='/api';
+const ST={new:['جديد','var(--new)'],prep:['بيتحضر','var(--prep)'],ready:['جاهز','var(--ready)'],done:['اتسلّم','#7d8a97'],cancel:['ملغي','var(--cancel)']};
+const NEXT={new:['prep','ابدأ التحضير'],prep:['ready','جاهز'],ready:['done','تم التسليم']};
+const TABS=[['active','الشغالة',o=>['new','prep','ready'].includes(o.status)],['new','جديدة',o=>o.status==='new'],['prep','بتتحضر',o=>o.status==='prep'],['ready','جاهزة',o=>o.status==='ready'],['done','منتهية',o=>['done','cancel'].includes(o.status)],['all','الكل',()=>true]];
+let csrf='',orders=[],tab='active',seen=null,sound=true,timer=null,confirmId=null;
+try{sound=localStorage.getItem('mbw-sound')!=='0'}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>Number(v).toLocaleString('ar-EG');
+const call=async(a,body)=>{const r=await fetch(`${API}?a=${a}`,{method:body?'POST':'GET',credentials:'same-origin',headers:body?{'Content-Type':'application/json','X-CSRF':csrf}:{},body:body?JSON.stringify(body):undefined});
+ let j={};try{j=await r.json()}catch(e){}if(r.status===401&&a!=='login'){showLogin();throw new Error('login')}if(!r.ok)throw Object.assign(new Error(j.error||'err'),{code:r.status});return j};
+
+let ac=null;
+const beep=()=>{if(!sound)return;try{ac=ac||new AudioContext();[0,.25,.5].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=i===2?1175:880;o.connect(g);g.connect(ac.destination);
+ const t=ac.currentTime+d;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.start(t);o.stop(t+.25)})}catch(e){}};
+const drawSnd=()=>{$('snd').textContent=sound?'🔔 الصوت شغال':'🔕 الصوت مقفول';$('snd').classList.toggle('on',sound)};
+$('snd').onclick=()=>{sound=!sound;try{localStorage.setItem('mbw-sound',sound?'1':'0')}catch(e){}drawSnd();if(sound)beep()};
+
+const ago=t=>{const s=Math.max(0,Math.floor(Date.now()/1000-t));if(s<60)return 'دلوقتي';const m=Math.floor(s/60);if(m<60)return `من ${n(m)} دقيقة`;const h=Math.floor(m/60);return `من ${n(h)} ساعة`};
+const clock=t=>new Date(t*1000).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
+const typeTag=o=>o.mode==='dine'?`صالة · ترابيزة ${esc(o.tbl)}`:o.how==='delivery'?'دليفري':'تيك أواي';
+const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0020'))d=d.slice(2);else if(d.startsWith('0'))d='20'+d.slice(1);else if(!d.startsWith('20'))d='20'+d;return d};
+const waUrl=o=>{const lines=[`أهلاً ${o.name}، معاك ماربيلو 🌊`,`عايزين نأكد طلبك رقم #${o.id}:`,'',...o.items.map(i=>`• ${i.n}× ${i.ar}${i.size?` (${i.size==='M'?'وسط':i.size==='L'?'كبير':i.size})`:''} = ${i.sum} ج.م`),'',`الإجمالي: ${o.total} ج.م`,o.mode==='dine'?`الطلب: صالة، ترابيزة ${o.tbl}`:o.how==='delivery'?`الطلب: دليفري${o.addr?`، العنوان: ${o.addr}`:''}`:'الطلب: تيك أواي (استلام من المكان)'];
+ if(o.notes)lines.push(`ملاحظاتك: ${o.notes}`);lines.push('','لو الطلب صح ابعتلنا "تأكيد" وهنبدأ التحضير على طول. شكراً ليك 🙏');
+ return `https://wa.me/${waNum(o.phone)}?text=${encodeURIComponent(lines.join('\n'))}`};
+const card=(o,fresh)=>{const [sl,sc]=ST[o.status]||ST.new,nx=NEXT[o.status];
+ return `<article class="o ${fresh?'fresh':''}" style="--c:${sc}" data-id="${o.id}">
+ <div class="oh"><span class="n">#${n(o.id)}</span><time title="${clock(o.created)}">${clock(o.created)} · ${ago(o.created)}</time></div>
+ <div class="tags"><span class="tag st">${sl}</span><span class="tag">${typeTag(o)}</span>${o.lang==='en'?'<span class="tag">EN</span>':''}</div>
+ <div class="who"><div dir="auto"><b>${esc(o.name)}</b></div><div><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></div>${o.addr?`<div dir="auto">📍 ${esc(o.addr)}</div>`:''}</div>
+ <ul>${o.items.map(i=>`<li><span class="q">${n(i.n)}×</span><span>${esc(i.ar)}${i.size?` (${i.size==='M'?'وسط':i.size==='L'?'كبير':esc(i.size)})`:''} <span class="c">— ${esc(i.cat_ar)}</span></span><span class="s">${n(i.sum)} ج.م</span></li>`).join('')}</ul>
+ <div class="tot"><span>الإجمالي</span><span>${n(o.total)} ج.م</span></div>
+ ${o.notes?`<div class="notes">ملاحظات: ${esc(o.notes)}</div>`:''}
+ <div class="acts">${nx?`<button class="btn" data-s="${nx[0]}">${nx[1]}</button>`:''}${['new','prep','ready'].includes(o.status)?`<button class="ghost warn" data-s="cancel">${confirmId===o.id?'متأكد؟ إلغاء':'إلغاء'}</button>`:o.status!=='new'?`<button class="ghost" data-s="new">رجّعه جديد</button>`:''}</div>${['new','prep','ready'].includes(o.status)?`<a class="btn wa" href="${esc(waUrl(o))}" target="_blank" rel="noopener">تأكيد الطلب واتس مع الزبون</a>`:''}</article>`};
+const draw=fresh=>{const cnt=k=>orders.filter(TABS.find(t=>t[0]===k)[2]).length;
+ $('tabs').innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" data-t="${k}">${l}<b>${n(cnt(k))}</b></button>`).join('');
+ const list=orders.filter(TABS.find(t=>t[0]===tab)[2]);
+ $('grid').innerHTML=list.map(o=>card(o,fresh&&fresh.has(o.id))).join('');$('empty').hidden=list.length>0;
+ const nw=cnt('new');document.title=nw?`(${nw}) طلبات جديدة — ماربيلو`:'طلبات ماربيلو'};
+const load=async()=>{try{const j=await call('list');const ids=new Set(j.orders.map(o=>o.id));let fresh=new Set();
+  if(seen){j.orders.forEach(o=>{if(!seen.has(o.id)&&o.status==='new')fresh.add(o.id)})}
+  seen=ids;orders=j.orders;draw(fresh);if(fresh.size)beep();$('live').classList.remove('off');$('liveTxt').title='متصل'}
+ catch(e){if(e.message!=='login'){$('live').classList.add('off');$('liveTxt').title='مفيش اتصال'}}};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;draw()}};
+$('grid').onclick=async e=>{const b=e.target.closest('[data-s]');if(!b)return;const id=+b.closest('.o').dataset.id,s=b.dataset.s;
+ if(s==='cancel'&&confirmId!==id){confirmId=id;draw();setTimeout(()=>{if(confirmId===id){confirmId=null;draw()}},4000);return}
+ confirmId=null;b.disabled=true;try{await call('status',{id,status:s});const o=orders.find(x=>x.id===id);if(o)o.status=s;draw()}catch(e){b.disabled=false}};
+const showLogin=()=>{clearInterval(timer);$('app').hidden=true;$('login').hidden=false;$('u').focus()};
+const showApp=()=>{$('login').hidden=true;$('app').hidden=false;drawSnd();seen=null;load();clearInterval(timer);timer=setInterval(load,5000)};
+$('lform').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';
+ try{const j=await call('login',{user:$('u').value.trim(),pass:$('p').value});csrf=j.csrf;$('p').value='';beep();showApp()}
+ catch(err){$('lerr').textContent=err.code===429?'محاولات كتير — استنى ربع ساعة':err.code===401?'اسم المستخدم أو الباسورد غلط':'مفيش اتصال بالسيرفر'}};
+$('out').onclick=async()=>{try{await call('logout',{})}catch(e){}csrf='';showLogin()};
+setInterval(()=>{if(!$('app').hidden&&confirmId===null)draw()},60000);
+(async()=>{try{const j=await call('me');csrf=j.csrf;showApp()}catch(e){showLogin()}})();
+}
+</script>
+</body>
+</html>
