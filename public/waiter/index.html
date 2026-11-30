@@ -81,6 +81,7 @@ li .s{white-space:nowrap}
     <div class="hi"><img src="/logo.png" alt=""><h1>طلبات ماربيلو</h1>
       <span id="liveTxt"><span class="live" id="live"></span></span>
       <button class="ghost" id="snd">🔔 الصوت</button>
+      <button class="ghost warn" id="clr">مسح كل الطلبات</button>
       <button class="ghost" id="out">خروج</button></div>
     <nav class="tabs" id="tabs"></nav>
   </header>
@@ -141,6 +142,8 @@ const showApp=()=>{$('login').hidden=true;$('app').hidden=false;drawSnd();seen=n
 $('lform').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';
  try{const j=await call('login',{user:$('u').value.trim(),pass:$('p').value});csrf=j.csrf;$('p').value='';beep();showApp()}
  catch(err){$('lerr').textContent=err.code===429?'محاولات كتير — استنى ربع ساعة':err.code===401?'اسم المستخدم أو الباسورد غلط':'مفيش اتصال بالسيرفر'}};
+const askWipe=()=>new Promise(res=>{const d=document.createElement('div');d.id='wipeDlg';d.style.cssText='position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:99;padding:16px';d.innerHTML='<div role="alertdialog" style="background:#18222d;color:#fff;border:1px solid #ffffff33;border-radius:16px;padding:22px;max-width:360px;text-align:center;font:16px Tajawal,sans-serif"><p style="margin:0 0 18px;line-height:1.6">هتمسح كل الطلبات نهائيًا ومش هتقدر ترجّعها.<br><b>متأكد؟</b></p><div style="display:flex;gap:10px;justify-content:center"><button id="wipeNo" style="padding:10px 18px;border-radius:10px;border:1px solid #fff5;background:transparent;color:#fff;cursor:pointer">لا، إلغاء</button><button id="wipeYes" style="padding:10px 18px;border-radius:10px;border:0;background:#e5484d;color:#fff;cursor:pointer;font-weight:700">أيوه، امسح الكل</button></div></div>';document.body.appendChild(d);const done=v=>{d.remove();res(v)};d.querySelector('#wipeNo').onclick=()=>done(false);d.querySelector('#wipeYes').onclick=()=>done(true);d.onclick=e=>{if(e.target===d)done(false)}});
+$('clr').onclick=async()=>{if(!await askWipe())return;try{await call('clear_orders',{});orders=[];seen=new Set();draw()}catch(e){alert('حصلت مشكلة')}};
 $('out').onclick=async()=>{try{await call('logout',{})}catch(e){}csrf='';showLogin()};
 setInterval(()=>{if(!$('app').hidden&&confirmId===null)draw()},60000);
 (async()=>{try{const j=await call('me');csrf=j.csrf;showApp()}catch(e){showLogin()}})();

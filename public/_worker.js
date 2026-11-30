@@ -82,6 +82,7 @@ async function api(req,env,url){
  }
  if(a==='status'&&req.method==='POST'){const b=await body(req);if(!['new','prep','ready','done','cancel'].includes(b.status))return J({error:'bad'},400);
   await env.DB.prepare('UPDATE orders SET status=? WHERE id=?').bind(b.status,parseInt(b.id,10)).run();return J({ok:true})}
+ if(a==='clear_orders'&&req.method==='POST'){const r=await env.DB.prepare('DELETE FROM orders').run();return J({ok:true,deleted:r.meta.changes||0})}
  if(S.role!=='admin')return J({error:'forbidden'},403);
  if(a==='delete_order'&&req.method==='POST'){const b=await body(req);await env.DB.prepare('DELETE FROM orders WHERE id=?').bind(parseInt(b.id,10)).run();return J({ok:true})}
  if(a==='save_menu'&&req.method==='POST'){const b=await body(req);let m;try{m=sanitizeMenu(b.menu)}catch(e){return J({error:'bad'},400)}
