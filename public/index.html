@@ -301,7 +301,9 @@ const modeLbl=()=>MODE==='dine'?t('dine'):t('takeDel');
 let ADJ={dine:0,take:-15};
 let NODISC=['drinks'];
 const dOK=x=>x.disc!==undefined?!!x.disc:x.cdisc!==undefined?!!x.cdisc:!NODISC.includes(x.g);
-const pr=(p,x)=>MODE&&ADJ[MODE]&&(!x||dOK(x))?Math.round(p*(1+ADJ[MODE]/100)):p;
+let DRULES={c:{},i:{}};
+const dpc=x=>{if(!x)return ADJ[MODE]||0;if(MODE!=='dine'){const r=DRULES.i[x.k]!==undefined?DRULES.i[x.k]:DRULES.c[x.cat]!==undefined?DRULES.c[x.cat]:undefined;if(r!==undefined)return -r}return dOK(x)?(ADJ[MODE]||0):0};
+const pr=(p,x)=>{const a=MODE?dpc(x):0;return a?Math.round(p*(1+a/100)):p};
 let cart={};try{cart=JSON.parse(localStorage.getItem('marbello-cart')||'{}')}catch(e){}
 const pic=(x,tag)=>{const [c1,c2]=BG[x.cat]||BG.add;const ph=photo(x);const art=`<svg viewBox="0 0 200 150" aria-hidden="true">${(D[x.img]||D.cup)(x.a||'#b5733a',x.b)}</svg>`+(ph?`<img class="ph" src="${esc(ph)}" alt="${esc(nm(x))}" loading="lazy">`:'');
  return `<span class="pic" style="--c1:${c1};--c2:${c2}">${art}${tag&&x.hot?`<span class="tag">${t('best')}</span>`:''}</span>`};
@@ -480,7 +482,7 @@ const drawBanner=list=>{const b=document.getElementById('bn'),t_=document.getEle
  t_.onscroll=()=>{const w=t_.clientWidth||1,i=Math.round(Math.abs(t_.scrollLeft)/w);cur=i;d.querySelectorAll('i').forEach((e,k)=>e.classList.toggle('on',k===i))};
  clearInterval(window._bnT);if(list.length>1)window._bnT=setInterval(()=>go(cur+1),4500)};
 fetch('/api?a=menu',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.menu||!j.menu.cats)return;
- build(j.menu);if(j.adj)ADJ=Object.assign(ADJ,j.adj);if(Array.isArray(j.nodisc))NODISC=j.nodisc;if(j.wa)WA=j.wa;drawBanner(j.banners);
+ build(j.menu);if(j.adj)ADJ=Object.assign(ADJ,j.adj);if(Array.isArray(j.nodisc))NODISC=j.nodisc;if(j.rules)DRULES={c:j.rules.c||{},i:j.rules.i||{}};if(j.wa)WA=j.wa;drawBanner(j.banners);
  if(G>=groups.length)G=0;if(C>=gc().length)C=0;setLang(L)}).catch(()=>{});
 }
 </script>

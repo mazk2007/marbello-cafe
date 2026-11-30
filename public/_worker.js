@@ -19,7 +19,8 @@ const toEn=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf
 const clean=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').trim().slice(0,n);
 
 const getMenu=env=>kvJ(env,'menu',{groups:[],cats:[]});
-const getCfg=async env=>({wa:await kvGet(env,'wa')||'',adj:await kvJ(env,'adj',{dine:0,take:-15}),nodisc:await kvJ(env,'nodisc',['sweet','drinks']),banners:await kvJ(env,'banners',[])});
+const getCfg=async env=>({wa:await kvGet(env,'wa')||'',adj:await kvJ(env,'adj',{dine:0,take:-15}),nodisc:await kvJ(env,'nodisc',['sweet','drinks']),banners:await kvJ(env,'banners',[]),rules:await kvJ(env,'rules',{c:{},i:{}})});
+const dpct=(it,cat,cfg,mode,adj)=>{const R=cfg.rules||{};if(mode!=='dine'){const r=(R.i&&R.i[it.id]!==undefined)?R.i[it.id]:(R.c&&R.c[cat.id]!==undefined)?R.c[cat.id]:undefined;if(r!==undefined)return -r}return adj&&eligible(it,cat,cfg.nodisc)?adj:0};
 const eligible=(it,cat,nodisc)=>it.disc!==undefined?!!it.disc:cat.disc!==undefined?!!cat.disc:!nodisc.includes(cat.g);
 
 function sanitizeMenu(m){
@@ -56,7 +57,7 @@ async function api(req,env,url){
   const idx={};menu.cats.forEach(c=>{if(c.off)return;c.items.forEach(it=>{if(!it.off)idx[it.id]={it,c}})});
   const adj=cfg.adj[mode==='dine'?'dine':'take']||0;let total=0;const items=[];
   for(const r of b.items){const e=idx[r.k];const n=parseInt(r.n,10),s=parseInt(r.s,10)||0;if(!e||!(n>=1&&n<=50))return J({error:'items'},400);
-   const base=e.it.p[s]!=null?e.it.p[s]:e.it.p[0];const unit=adj&&eligible(e.it,e.c,cfg.nodisc)?Math.round(base*(1+adj/100)):base;
+   const base=e.it.p[s]!=null?e.it.p[s]:e.it.p[0];const pc=dpct(e.it,e.c,cfg,mode==='dine'?'dine':'take',adj);const unit=pc?Math.round(base*(1+pc/100)):base;
    total+=unit*n;items.push({n,ar:e.it.ar,en:e.it.en,size:e.it.p.length>1?(e.c.id==='pizza'?(s?'L':'M'):'خيار '+(s+1)):'',cat_ar:e.c.ar,sum:unit*n})}
   const res=await env.DB.prepare('INSERT INTO orders(created,status,mode,how,name,phone,addr,tbl,notes,lang,total,items) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)').bind(now(),'new',mode,how,name,phone,addr,tbl,notes,lang,total,JSON.stringify(items)).run();
   return J({ok:true,id:res.meta.last_row_id});
@@ -92,7 +93,8 @@ async function api(req,env,url){
   if(!/^201[0125]\d{8}$/.test(wa))return J({error:'wa'},400);
   const adj={};for(const m of ['dine','take']){const v=Number(b.adj&&b.adj[m]||0);if(!(v<=0&&v>=-50))return J({error:'fee'},400);adj[m]=Math.round(v)}
   const nodisc=(Array.isArray(b.nodisc)?b.nodisc:[]).map(x=>clean(x,40)).slice(0,50);
-  await kvSet(env,'wa',wa);await kvSet(env,'adj',JSON.stringify(adj));await kvSet(env,'nodisc',JSON.stringify(nodisc));return J({ok:true})}
+  const rules={c:{},i:{}};for(const t of ['c','i']){const o=(b.rules&&b.rules[t])||{};for(const [k,v] of Object.entries(o).slice(0,600)){const pv=Math.round(Number(v));if(clean(k,40)&&pv>=0&&pv<=100)rules[t][clean(k,40)]=pv}}
+  await kvSet(env,'rules',JSON.stringify(rules));await kvSet(env,'wa',wa);await kvSet(env,'adj',JSON.stringify(adj));await kvSet(env,'nodisc',JSON.stringify(nodisc));return J({ok:true})}
  if(a==='banners'&&req.method==='POST'){const b=await body(req);const list=(Array.isArray(b.banners)?b.banners:[]).slice(0,12).map(x=>String(x.src||'')).filter(s=>/^(img\/[A-Za-z0-9_-]+|banners\/[A-Za-z0-9._-]+)$/.test(s)).map(src=>({src}));
   await kvSet(env,'banners',JSON.stringify(list));return J({ok:true,banners:list})}
  if(a==='upload'&&req.method==='POST'){

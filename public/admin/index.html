@@ -125,6 +125,9 @@ main{max-width:1200px;margin:auto;padding:16px max(3vw,12px) 120px}
  <label class="tg" style="justify-content:space-between">خصم الصالة ٪<input id="adj-dine" type="number" min="0" max="50" inputmode="numeric" style="width:110px"></label>
  <label class="tg" style="justify-content:space-between">خصم التيك أواي والدليفري ٪<input id="adj-take" type="number" min="0" max="50" inputmode="numeric" style="width:110px"></label>
  <p style="margin:10px 0 4px">الخصم يشمل:</p><div id="discG" style="display:flex;gap:16px;flex-wrap:wrap"></div><p>اللي مش متعلّم عليه بيفضل بسعر المنيو في كل الأنواع.</p></div>
+        <div class="box"><h3>خصم لقسم أو صنف معيّن</h3><p style="margin:0 0 10px">اكتب نسبة الخصم بنفسك لأي قسم أو أي صنف (أي رقم من ٠ لـ ١٠٠). بيتطبّق على التيك أواي والدليفري، وبيغلب الخصم العام فوق. ٠ يعني من غير خصم.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="rt" style="width:auto"><option value="c">قسم كامل</option><option value="i">صنف واحد</option></select><select id="rk" style="width:auto;max-width:100%"></select><input id="rp" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="٪" style="width:90px"><button class="btn" id="radd" type="button">إضافة</button></div>
+ <div id="rlist" style="margin-top:12px"></div><p>بعد ما تضيف أو تمسح دوس «حفظ الإعدادات».</p></div>
         <button class="btn" id="saveSet">حفظ الإعدادات</button>
         <div class="box"><h3>لينكات</h3><p>المنيو: <a href="../" target="_blank">الموقع</a> — الويتر: <a href="../waiter/" target="_blank">لوحة الطلبات</a></p></div>
         <div class="box"><h3>رجّع المنيو الأصلي</h3><p>بيمسح كل تعديلات المنيو ويرجّعه زي أول مرة (تقدر بعدها تدوس «تراجع عن آخر حفظ»).</p><button class="ghost warn" id="reset" style="margin-top:10px">رجّع المنيو الأصلي</button></div>
@@ -163,13 +166,13 @@ const itemHTML=(it,ci,ii)=>{const two=it.p.length>1,dirty=savedItems[it.id]!==JS
  <div><div class="fields"><label>الاسم بالعربي<input data-f="ar" value="${esc(it.ar)}"></label><label>الاسم بالإنجليزي<input data-f="en" value="${esc(it.en)}" dir="ltr"></label>
   <div class="prices" style="grid-column:1/-1"><label>${two?(pz?'سعر الوسط':'سعر ١'):'السعر (ج.م)'}<input data-f="p0" type="number" min="0" inputmode="numeric" value="${it.p[0]}"></label>${two?`<label>${pz?'سعر الكبير':'سعر ٢'}<input data-f="p1" type="number" min="0" inputmode="numeric" value="${it.p[1]}"></label>`:''}
   <label class="tg" style="flex:none"><input type="checkbox" data-f="two" ${two?'checked':''}>سعرين (حجمين)</label></div></div>
- <div class="row" style="margin-top:8px"><label class="tg"><input type="checkbox" data-f="on" ${it.off?'':'checked'}>متاح للطلب</label><label class="tg"><input type="checkbox" data-f="hot" ${it.hot?'checked':''}>الأكثر طلبًا</label><label class="tg">الخصم<select data-f="disc" style="width:auto"><option value="" ${it.disc===undefined?'selected':''}>حسب القسم</option><option value="1" ${it.disc===1?'selected':''}>عليه خصم</option><option value="0" ${it.disc===0?'selected':''}>من غير خصم</option></select></label><span class="sp"></span><button class="ghost warn" data-act="del">مسح الصنف</button></div></div></div>`};
+ <div class="row" style="margin-top:8px"><label class="tg"><input type="checkbox" data-f="on" ${it.off?'':'checked'}>متاح للطلب</label><label class="tg"><input type="checkbox" data-f="hot" ${it.hot?'checked':''}>الأكثر طلبًا</label><span class="sp"></span><button class="ghost warn" data-act="del">مسح الصنف</button></div></div></div>`};
 const render=()=>{if(!M)return;
  $('chips').innerHTML=M.cats.map((c,i)=>`<button class="${i===cat&&!q?'on':''} ${c.off?'off':''}" data-i="${i}">${esc(c.ar)} <small>(${n(c.items.length)})</small></button>`).join('');
  if(q){const ql=q.toLowerCase();let h='';M.cats.forEach((c,ci)=>c.items.forEach((it,ii)=>{if((it.ar+' '+it.en).toLowerCase().includes(ql))h+=itemHTML(it,ci,ii)}));
   $('catbox').innerHTML=`<div class="items">${h||'<p class="empty">مفيش أصناف بالاسم ده</p>'}</div>`;updSave();return}
  const c=M.cats[cat];
- $('catbox').innerHTML=`<div class="cathead"><label>اسم القسم بالعربي<input data-cf="ar" value="${esc(c.ar)}"></label><label>اسم القسم بالإنجليزي<input data-cf="en" value="${esc(c.en)}" dir="ltr"></label><label class="tg"><input type="checkbox" data-cf="on" ${c.off?'':'checked'}>القسم ظاهر</label><label class="tg">الخصم<select data-cf="disc" style="width:auto"><option value="" ${c.disc===undefined?'selected':''}>حسب المجموعة</option><option value="1" ${c.disc===1?'selected':''}>عليه خصم</option><option value="0" ${c.disc===0?'selected':''}>من غير خصم</option></select></label></div>
+ $('catbox').innerHTML=`<div class="cathead"><label>اسم القسم بالعربي<input data-cf="ar" value="${esc(c.ar)}"></label><label>اسم القسم بالإنجليزي<input data-cf="en" value="${esc(c.en)}" dir="ltr"></label><label class="tg"><input type="checkbox" data-cf="on" ${c.off?'':'checked'}>القسم ظاهر</label></div>
  <div class="items">${c.items.map((it,ii)=>itemHTML(it,cat,ii)).join('')||'<p class="empty">القسم فاضي</p>'}</div><button class="add" id="addItem">+ إضافة صنف جديد في «${esc(c.ar)}»</button>`;updSave()};
 $('chips').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;cat=+b.dataset.i;q='';$('q').value='';render();scrollTo({top:0,behavior:'smooth'})};
 $('q').oninput=e=>{q=e.target.value.trim();render()};
@@ -201,7 +204,7 @@ $('saveBtn').onclick=async()=>{const bad=M.cats.flatMap(c=>c.items).find(it=>!it
 $('discard').onclick=()=>{M=JSON.parse(saved);render()};
 $('undo').onclick=async e=>{if(!twoTap('undo',e.target,'متأكد؟ رجّع النسخة اللي قبلها'))return;try{const j=await call('undo_menu',{});M=j.menu;saved=snap();indexSaved();cat=0;render();toast('رجعنا للنسخة اللي قبل آخر حفظ')}catch(err){toast(err.message==='nobackup'?'مفيش نسخة قديمة':'حصلت مشكلة',1)}e.target.textContent='تراجع عن آخر حفظ'};
 $('reset').onclick=async e=>{if(!twoTap('reset',e.target,'متأكد؟ دوس تاني'))return;try{const j=await call('reset_menu',{});M=j.menu;saved=snap();indexSaved();cat=0;render();toast('المنيو رجع زي الأصل')}catch(err){toast('حصلت مشكلة',1)}e.target.textContent='رجّع المنيو الأصلي'};
-const loadMenu=async()=>{const j=await call('menu');M=j.menu;saved=snap();indexSaved();$('wa').value=j.wa?('0'+String(j.wa).replace(/^20/,'')):'';['dine','take'].forEach(m=>$('adj-'+m).value=-(j.adj?.[m]??0));const nd=j.nodisc||[];$('discG').innerHTML=M.groups.map(g=>`<label class="tg"><input type="checkbox" value="${esc(g.id)}" ${nd.includes(g.id)?'':'checked'}>${esc(g.ar)}</label>`).join('');BN=j.banners||[];drawBn();render()};
+const loadMenu=async()=>{const j=await call('menu');M=j.menu;saved=snap();indexSaved();$('wa').value=j.wa?('0'+String(j.wa).replace(/^20/,'')):'';['dine','take'].forEach(m=>$('adj-'+m).value=-(j.adj?.[m]??0));const nd=j.nodisc||[];$('discG').innerHTML=M.groups.map(g=>`<label class="tg"><input type="checkbox" value="${esc(g.id)}" ${nd.includes(g.id)?'':'checked'}>${esc(g.ar)}</label>`).join('');BN=j.banners||[];RL={c:Object.assign({},j.rules&&j.rules.c),i:Object.assign({},j.rules&&j.rules.i)};drawRules();drawBn();render()};
 
 /* ---------- الطلبات ---------- */
 const ST={new:['جديد','var(--warn)'],prep:['بيتحضر','var(--wave)'],ready:['جاهز','var(--ok)'],done:['اتسلّم','#7d8a97'],cancel:['ملغي','var(--bad)']};
@@ -233,9 +236,19 @@ $('bfile').onchange=async()=>{const f=$('bfile').files[0];if(!f)return;toast('ب
  if(bnTarget>=0)BN[bnTarget]={src:j.path};else BN.push({src:j.path});await saveBn()}catch(e){toast('مقدرناش نرفع الصورة',1)}};
 
 /* ---------- الإعدادات ---------- */
-$('saveSet').onclick=async()=>{try{await call('settings',{wa:$('wa').value,adj:Object.fromEntries(['dine','take'].map(m=>[m,-(parseInt($('adj-'+m).value||'0',10)||0)])),nodisc:[...$('discG').querySelectorAll('input:not(:checked)')].map(i=>i.value)});toast('الإعدادات اتحفظت')}catch(e){toast(e.message==='wa'?'رقم الواتساب مش صحيح':e.message==='fee'?'النسبة لازم تكون بين ٠ و ٥٠':'حصلت مشكلة',1)}};
+$('saveSet').onclick=async()=>{try{await call('settings',{wa:$('wa').value,adj:Object.fromEntries(['dine','take'].map(m=>[m,-(parseInt($('adj-'+m).value||'0',10)||0)])),nodisc:[...$('discG').querySelectorAll('input:not(:checked)')].map(i=>i.value),rules:RL});toast('الإعدادات اتحفظت')}catch(e){toast(e.message==='wa'?'رقم الواتساب مش صحيح':e.message==='fee'?'النسبة لازم تكون بين ٠ و ٥٠':'حصلت مشكلة',1)}};
 
 /* ---------- عام ---------- */
+
+/* ---------- خصم قسم/صنف ---------- */
+let RL={c:{},i:{}};
+const rkOpts=()=>{const t=$('rt').value;$('rk').innerHTML=t==='c'?M.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.ar)}</option>`).join(''):M.cats.map(c=>`<optgroup label="${esc(c.ar)}">${c.items.map(it=>`<option value="${esc(it.id)}">${esc(it.ar)}</option>`).join('')}</optgroup>`).join('')};
+const rName=(t,k)=>{if(t==='c'){const c=M.cats.find(x=>x.id===k);return c?'قسم: '+c.ar:null}for(const c of M.cats){const it=c.items.find(x=>x.id===k);if(it)return 'صنف: '+it.ar+' ('+c.ar+')'}return null};
+const drawRules=()=>{rkOpts();const rows=[];['c','i'].forEach(t=>Object.entries(RL[t]).forEach(([k,v])=>{const nm=rName(t,k);if(nm)rows.push(`<div class="o" style="align-items:center;--c:var(--wave)"><div class="d" style="flex:1">${esc(nm)}</div><input type="number" min="0" max="100" step="1" inputmode="numeric" value="${v}" data-rt="${t}" data-rk="${esc(k)}" style="width:90px"><span>٪</span><button class="ghost warn" data-rdel="${t}|${esc(k)}" type="button">مسح</button></div>`)}));$('rlist').innerHTML=rows.join('')||'<p class="empty">مفيش خصومات خاصة</p>'};
+$('rt').onchange=rkOpts;
+$('radd').onclick=()=>{const v=parseInt($('rp').value,10),k=$('rk').value;if(!k||!(v>=0&&v<=100)){toast('اكتب نسبة من ٠ لـ ١٠٠',1);return}RL[$('rt').value][k]=v;$('rp').value='';drawRules();toast('اتضاف. دوس حفظ الإعدادات')};
+$('rlist').addEventListener('click',e=>{const b=e.target.closest('[data-rdel]');if(!b)return;const [t,k]=b.dataset.rdel.split('|');delete RL[t][k];drawRules()});
+$('rlist').addEventListener('input',e=>{const i=e.target;if(i.dataset.rt){const v=parseInt(i.value,10);if(v>=0&&v<=100)RL[i.dataset.rt][i.dataset.rk]=v}});
 const view=v=>{['menu','orders','banner','settings'].forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='orders')loadOrders()};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b)view(b.dataset.v)};
 addEventListener('beforeunload',e=>{if(M&&snap()!==saved){e.preventDefault();e.returnValue=''}});
